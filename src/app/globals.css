@@ -1,35 +1,41 @@
 @import "tailwindcss";
 
 @layer base {
+  /* White theme is now the default */
   :root {
-    --theme-bg: #0c0c0c;
-    --theme-text: #ffffff;
-    --theme-button-hover: #ffffff;
-    --theme-button-hover-text: #0c0c0c;
-  }
-
-  .theme-white {
     --theme-bg: #ffffff;
     --theme-text: #0c0c0c;
     --theme-button-hover: #0c0c0c;
     --theme-button-hover-text: #ffffff;
+    
+    --theme-card-bg: #f5f5f5;
+    --theme-card-border: #e5e5e5;
+    --theme-card-hover: #ebebeb;
+    --theme-image-bg: #f3f3f3;
+    
+    /* New solid fade variables */
+    --theme-fade-solid: #ffffff;
+    --theme-fade-transparent: rgba(255, 255, 255, 0);
   }
 
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    background: var(--theme-bg);
-    color: var(--theme-text);
+  /* Dark theme */
+  .theme-dark {
+    --theme-bg: #0c0c0c;
+    --theme-text: #ffffff;
+    --theme-button-hover: #ffffff;
+    --theme-button-hover-text: #0c0c0c;
+    
+    --theme-card-bg: rgba(255, 255, 255, 0.05);
+    --theme-card-border: rgba(255, 255, 255, 0.06);
+    --theme-card-hover: rgba(255, 255, 255, 0.08);
+    --theme-image-bg: #151515;
+    
+    /* New solid fade variables */
+    --theme-fade-solid: #0c0c0c;
+    --theme-fade-transparent: rgba(12, 12, 12, 0);
   }
-
-  body {
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
+  
+  /* ... rest of your base rules (html, body, etc) ... */
 }
 
 .hero-wrapper {
@@ -40,18 +46,24 @@
 }
 
 .top-scroll-blur {
-  position: fixed;
+position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 140px;
+  height: 120px; /* Reduced height */
   z-index: 5; 
   pointer-events: none; 
 
+  /* 
+    The 6-part math:
+    0% to 66% (4/6ths) is purely solid.
+    66% to 100% (2/6ths) is the fade effect.
+  */
   background: linear-gradient(
     to bottom, 
-    rgba(12, 12, 12, 0.95) 0%, 
-    rgba(12, 12, 12, 0) 100%
+    var(--theme-fade-solid) 0%, 
+    var(--theme-fade-solid) 66%, 
+    var(--theme-fade-transparent) 100%
   );
 
   backdrop-filter: blur(12px);
@@ -62,14 +74,35 @@
 
 .global-nav {
   width: 100%;
+  /* We don't restrict the height here anymore */
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* Anchors the text to the top instead of the mathematical center */
   justify-content: space-between;
-  padding: 24px 32px;
+  
+  /* Use padding-top to manually nudge the text into the exact center of the solid white area */
+  padding: 20px 32px 0 32px; 
+  
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 10;
+  z-index: 50; 
+}
+
+.global-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px; 
+  z-index: -1; /* Puts the background strictly behind the text links */
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom, 
+    var(--theme-fade-solid) 0%, 
+    var(--theme-fade-solid) 55%, 
+    var(--theme-fade-transparent) 100%
+  );
 }
 
 .brand-logo {
@@ -129,7 +162,7 @@
   height: 41vh;
   min-height: 260px;
   overflow: hidden;
-  background: #151515;
+  background: var(--theme-image-bg);
 }
 
 .project-image img {
