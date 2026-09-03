@@ -33,37 +33,32 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="w-full px-[20px] py-20 lg:px-[32px] lg:py-24">
+    <section className="w-full px-[20px] py-20 lg:px-[32px] lg:py-24 bg-[var(--theme-bg)]">
       
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
       <div className="flex flex-col lg:flex-row justify-between items-start mb-12 lg:mb-16">
         
         <div className="flex items-start">
-          <h2 className="text-[36px] sm:text-[52px] md:text-[76px] lg:text-[100px] font-bold leading-[0.85] tracking-[-0.04em]">
+          {/* Scaled down to respect the Hero hierarchy (tops out at 64px instead of 100px) */}
+          <h2 className="text-[40px] md:text-[48px] lg:text-[56px] xl:text-[64px] font-bold leading-[0.85] tracking-[-0.04em] text-[var(--theme-text)]">
             PROJECTS
           </h2>
-          <sup className="ml-2 mt-1 md:mt-2 text-[12px] md:text-[14px] font-medium">
+          {/* Forced bold and solid color */}
+          <sup className="ml-2 mt-1 md:mt-2 text-[12px] md:text-[14px] font-bold text-[var(--theme-text)]">
             (8)
           </sup>
         </div>
 
-        <p className="max-w-[300px] text-[16px] md:text-[18px] font-medium leading-[1.3] mt-6 lg:mt-3 tracking-[-0.02em]">
+        {/* Forced bold and solid color */}
+        <p className="max-w-[300px] text-[16px] md:text-[18px] font-bold leading-[1.3] mt-6 lg:mt-3 tracking-[-0.02em] text-[var(--theme-text)]">
           Case studies that show how brand, web, and growth come together for B2B teams.
         </p>
 
       </div>
 
-      {/* =====================================================
-          PROJECT GRID (2-Column Symmetrical)
-      ===================================================== */}
-      {/* Reduced gap-x to 4 (16px) and tightened gap-y slightly */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-6 lg:gap-y-7">
         {projects.map((project, index) => (
           <article key={index} className="group cursor-pointer">
             
-            {/* Image Wrapper */}
             <div className="aspect-[4/3.2] w-full overflow-hidden rounded-[14px] bg-[var(--theme-image-bg)]">
               <img
                 src={project.image}
@@ -72,8 +67,8 @@ export default function Projects() {
               />
             </div>
 
-            {/* Metadata */}
-            <div className="mt-4 flex items-start justify-between text-[15px] md:text-[16px] font-semibold tracking-[-0.02em]">
+            {/* Changed from font-semibold to font-bold */}
+            <div className="mt-4 flex items-start justify-between text-[15px] md:text-[16px] font-bold tracking-[-0.02em]">
               <h3 className="text-[var(--theme-text)]">
                 {project.title}
               </h3>

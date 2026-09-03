@@ -23,55 +23,47 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section className="w-full px-[20px] py-20 lg:px-[32px] lg:py-24">
-      
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
-      <div className="flex flex-col lg:flex-row justify-between items-start mb-16 lg:mb-24">
+    <section className="w-full px-[20px] lg:px-[32px] py-16 min-h-screen lg:h-screen lg:min-h-[700px] flex flex-col justify-center bg-[var(--theme-bg)]">
+
+      <div className="flex flex-col lg:flex-row justify-between items-start mb-10 lg:mb-16 shrink-0">
         
         <div className="flex items-start">
-          <h2 className="text-[36px] sm:text-[52px] md:text-[76px] lg:text-[100px] font-bold leading-[0.85] tracking-[-0.04em] uppercase">
+          <h2 className="text-[40px] md:text-[48px] lg:text-[56px] xl:text-[64px] font-bold leading-[0.85] tracking-[-0.04em] uppercase text-[var(--theme-text)]">
             SERVICES
           </h2>
-          <sup className="ml-2 mt-1 md:mt-2 text-[12px] md:text-[14px] font-medium">
+          <sup className="ml-2 mt-1 md:mt-2 text-[12px] md:text-[14px] font-bold text-[var(--theme-text)]">
             (04)
           </sup>
         </div>
 
-        <p className="max-w-[300px] text-[16px] md:text-[18px] font-medium leading-[1.3] mt-6 lg:mt-3 tracking-[-0.02em]">
+        <p className="max-w-[300px] text-[16px] md:text-[18px] font-bold leading-[1.3] mt-6 lg:mt-3 tracking-[-0.02em] text-[var(--theme-text)]">
           End-to-end digital capabilities, from initial brand strategy to high-performance engineering.
         </p>
 
       </div>
 
-      {/* =====================================================
-          SERVICES LIST 
-      ===================================================== */}
-      <div className="flex flex-col w-full">
+      {/* 
+        flex-1 and justify-between dynamically push the items apart 
+        to perfectly fill the remaining screen height 
+      */}
+      <div className="flex flex-col w-full flex-1 justify-between pb-4 lg:pb-0">
         {services.map((service, index) => (
           <div 
             key={service.id} 
-            className={`group flex flex-col md:flex-row justify-between items-start md:items-center py-5 md:py-6 border-t border-[var(--theme-card-border)] transition-colors duration-300 hover:bg-[var(--theme-card-bg)] px-4 -mx-4 rounded-[14px] ${
-              index === services.length - 1 ? "border-b" : ""
-            }`}
+            className="group flex flex-col md:flex-row justify-between items-start md:items-center py-5 lg:py-6 border-t border-[var(--theme-card-border)] transition-colors duration-300 hover:bg-[var(--theme-card-bg)] px-4 -mx-4 rounded-[14px]"
           >
             
-            {/* Number and Title */}
             <div className="flex items-center gap-6 md:gap-8 w-full md:w-1/2">
-              <span className="text-[12px] md:text-[13px] font-medium opacity-50">
+              <span className="text-[12px] md:text-[13px] font-bold text-[var(--theme-text)]">
                 {service.id}
               </span>
-              {/* Titles are now fully uppercase and fonts reduced further */}
-              <h3 className="text-[15px] md:text-[16px] lg:text-[18px] font-semibold tracking-[-0.01em] uppercase text-[var(--theme-text)]">
+              <h3 className="text-[15px] md:text-[16px] lg:text-[18px] font-bold tracking-[-0.01em] uppercase text-[var(--theme-text)]">
                 {service.title}
               </h3>
             </div>
 
-            {/* Description */}
             <div className="mt-3 md:mt-0 w-full md:w-[45%] lg:w-[35%]">
-              {/* Descriptions scaled down even further */}
-              <p className="text-[13px] md:text-[14px] font-medium leading-[1.4] opacity-70">
+              <p className="text-[13px] md:text-[14px] font-bold leading-[1.4] text-[var(--theme-text)]">
                 {service.description}
               </p>
             </div>

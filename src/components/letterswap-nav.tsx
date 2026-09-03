@@ -1,117 +1,162 @@
+// components/ui/navigation-menu.tsx
 "use client";
 
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import Link from "next/link";
+import * as React from "react";
+import { motion, useScroll, useMotionValueEvent, type Variants } from "framer-motion";
+import { Menu } from "lucide-react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
-const links = [
-  { name: "Projects", href: "/projects" },
-  { name: "Services", href: "/services" },
-  { name: "Solutions", href: "/solutions" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/contact" },
-];
-
-export default function GlobalNav() {
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY < 50) {
-        // Absolute top of page -> Show navbar
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY) {
-        // Scrolling DOWN -> Hide navbar
-        setIsVisible(false);
-      } else {
-        // Scrolling UP -> Show navbar
-        setIsVisible(true);
-      }
-
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  return (
-    <nav
-      className={`global-nav transition-transform duration-300 ease-in-out ${
-        isVisible ? "translate-y-0" : "-translate-y-full"
-      }`}
-    >
-      <div className="brand-logo">OSSY</div>
-      
-      <div className="nav-links hidden md:flex gap-8 text-sm font-medium">
-        {links.map((link) => (
-          <LetterSwapLink key={link.name} label={link.name} href={link.href} />
-        ))}
-      </div>
-
-      <Link href="/contact" className="mobile-contact">
-        Contact
-      </Link>
-    </nav>
-  );
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
 }
 
-function LetterSwapLink({ label, href }: { label: string; href: string }) {
-  return (
-    <Link href={href} className="relative overflow-hidden cursor-pointer flex">
-      <span className="sr-only">{label}</span>
-      
-      <motion.div
-        className="relative flex whitespace-nowrap"
-        initial="initial"
-        whileHover="hovered"
-      >
-        {/* Top Text */}
-        <div className="flex">
-          {label.split("").map((letter, i) => (
-            <motion.span
-              key={i}
-              variants={{
-                initial: { y: "0%" },
-                hovered: { y: ["0%", "-100%", "0%"] }
-              }}
-              transition={{
-                duration: 0.6,
-                ease: "easeInOut",
-                delay: i * 0.03,
-              }}
-              className="inline-block transition-colors hover:text-[var(--theme-text)] opacity-70 hover:opacity-100"
-            >
-              {letter === " " ? "\u00A0" : letter}
-            </motion.span>
-          ))}
-        </div>
+const navItems = [
+  { name: "Projects", href: "/projects" },
+  { name: "Services", href: "/services" },
+  { name: "Flow", href: "/flow" },
+  { name: "Work with me", href: "/work-with-me" },
+  // { name: "Contact", href: "/contact" },
+];
 
-        {/* Bottom Text */}
-        <div className="absolute flex top-full left-0">
-          {label.split("").map((letter, i) => (
-            <motion.span
-              key={i}
-              variants={{
-                initial: { y: "0%" },
-                hovered: { y: ["0%", "-100%", "0%"] }
-              }}
-              transition={{
-                duration: 0.6,
-                ease: "easeInOut",
-                delay: i * 0.03,
-              }}
-              className="inline-block text-[var(--theme-text)]"
+const EXPAND_SCROLL_THRESHOLD = 80;
+
+const containerVariants: Variants = {
+  expanded: {
+    y: 0,
+    opacity: 1,
+    width: "auto",
+    transition: {
+      y: { type: "spring", damping: 18, stiffness: 250 },
+      opacity: { duration: 0.3 },
+      type: "spring",
+      damping: 20,
+      stiffness: 300,
+      staggerChildren: 0.07,
+      delayChildren: 0.2,
+    },
+  },
+  collapsed: {
+    y: 0,
+    opacity: 1,
+    width: "3.5rem",
+    transition: {
+      type: "spring",
+      damping: 20,
+      stiffness: 300,
+      when: "afterChildren",
+      staggerChildren: 0.05,
+      staggerDirection: -1,
+    },
+  },
+};
+
+const logoVariants: Variants = {
+  expanded: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring", damping: 15 } },
+  collapsed: { opacity: 0, x: -25, rotate: -180, transition: { duration: 0.3 } },
+};
+
+const itemVariants: Variants = {
+  expanded: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", damping: 15 } },
+  collapsed: { opacity: 0, x: -20, scale: 0.95, transition: { duration: 0.2 } },
+};
+
+const collapsedIconVariants: Variants = {
+    expanded: { opacity: 0, scale: 0.8, transition: { duration: 0.2 } },
+    collapsed: { 
+      opacity: 1, 
+      scale: 1,
+      transition: {
+        type: "spring",
+        damping: 15,
+        stiffness: 300,
+        delay: 0.15,
+      }
+    },
+}
+
+export function AnimatedNavFramer() {
+  const [isExpanded, setExpanded] = React.useState(true);
+  
+  const { scrollY } = useScroll();
+  const lastScrollY = React.useRef(0);
+  const scrollPositionOnCollapse = React.useRef(0);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = lastScrollY.current;
+    
+    if (isExpanded && latest > previous && latest > 150) {
+      setExpanded(false);
+      scrollPositionOnCollapse.current = latest; 
+    } 
+    else if (!isExpanded && latest < previous && (scrollPositionOnCollapse.current - latest > EXPAND_SCROLL_THRESHOLD)) {
+      setExpanded(true);
+    }
+    
+    lastScrollY.current = latest;
+  });
+
+  const handleNavClick = (e: React.MouseEvent) => {
+    if (!isExpanded) {
+      e.preventDefault();
+      setExpanded(true);
+    }
+  };
+
+  return (
+    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+      <motion.nav
+        initial={{ y: -80, opacity: 0 }}
+        animate={isExpanded ? "expanded" : "collapsed"}
+        variants={containerVariants}
+        whileHover={!isExpanded ? { scale: 1.05 } : {}}
+        whileTap={!isExpanded ? { scale: 0.95 } : {}}
+        onClick={handleNavClick}
+        className={cn(
+          /* Thin border (border instead of border-2), added shadow-md, slightly reduced height to h-12 */
+          "flex items-center overflow-hidden rounded-full bg-[var(--theme-bg)] shadow-md h-12",
+          !isExpanded && "cursor-pointer justify-center"
+        )}
+      >
+        <motion.div
+          variants={logoVariants}
+          /* Reduced text size to 16px, increased pr-10 to push the links further away */
+          className="flex-shrink-0 flex items-center pl-6 pr-10 font-bold text-[16px] text-[var(--theme-text)]"
+        >
+          OSSY
+        </motion.div>
+        
+        <motion.div
+          className={cn(
+            /* Reduced gap between links to gap-3 */
+            "flex items-center gap-1 sm:gap-1 pr-6",
+            !isExpanded && "pointer-events-none"
+          )}
+        >
+          {navItems.map((item) => (
+            <motion.a
+              key={item.name}
+              href={item.href}
+              variants={itemVariants}
+              onClick={(e) => e.stopPropagation()}
+              /* Reduced text size to 12px */
+              className="text-[12px] font-bold text-[var(--theme-text)] uppercase tracking-tight transition-transform hover:scale-105 px-2 py-1"
             >
-              {letter === " " ? "\u00A0" : letter}
-            </motion.span>
+              {item.name}
+            </motion.a>
           ))}
+        </motion.div>
+        
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <motion.div
+            variants={collapsedIconVariants}
+            animate={isExpanded ? "expanded" : "collapsed"}
+            className="text-[var(--theme-text)]"
+          >
+            <Menu className="h-5 w-5 stroke-[2.5px]" />
+          </motion.div>
         </div>
-      </motion.div>
-    </Link>
+      </motion.nav>
+    </div>
   );
 }

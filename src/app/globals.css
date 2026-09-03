@@ -13,7 +13,7 @@
     --theme-card-hover: #ebebeb;
     --theme-image-bg: #f3f3f3;
     
-    /* New solid fade variables */
+    /* Solid fade variables */
     --theme-fade-solid: #ffffff;
     --theme-fade-transparent: rgba(255, 255, 255, 0);
   }
@@ -30,13 +30,15 @@
     --theme-card-hover: rgba(255, 255, 255, 0.08);
     --theme-image-bg: #151515;
     
-    /* New solid fade variables */
+    /* Solid fade variables */
     --theme-fade-solid: #0c0c0c;
     --theme-fade-transparent: rgba(12, 12, 12, 0);
   }
-  
-  /* ... rest of your base rules (html, body, etc) ... */
 }
+
+/* =========================================================
+   HERO WRAPPER & NAVIGATION
+========================================================= */
 
 .hero-wrapper {
   width: 100%;
@@ -46,26 +48,19 @@
 }
 
 .top-scroll-blur {
-position: fixed;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 120px; /* Reduced height */
+  height: 120px; 
   z-index: 5; 
   pointer-events: none; 
-
-  /* 
-    The 6-part math:
-    0% to 66% (4/6ths) is purely solid.
-    66% to 100% (2/6ths) is the fade effect.
-  */
   background: linear-gradient(
     to bottom, 
     var(--theme-fade-solid) 0%, 
     var(--theme-fade-solid) 66%, 
     var(--theme-fade-transparent) 100%
   );
-
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
@@ -74,14 +69,10 @@ position: fixed;
 
 .global-nav {
   width: 100%;
-  /* We don't restrict the height here anymore */
   display: flex;
-  align-items: flex-start; /* Anchors the text to the top instead of the mathematical center */
+  align-items: flex-start; 
   justify-content: space-between;
-  
-  /* Use padding-top to manually nudge the text into the exact center of the solid white area */
   padding: 20px 32px 0 32px; 
-  
   position: fixed;
   top: 0;
   left: 0;
@@ -95,7 +86,7 @@ position: fixed;
   left: 0;
   width: 100%;
   height: 90px; 
-  z-index: -1; /* Puts the background strictly behind the text links */
+  z-index: -1; 
   pointer-events: none;
   background: linear-gradient(
     to bottom, 
@@ -113,26 +104,26 @@ position: fixed;
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px; /* Reduced gap */
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700; /* Forced to Bold */
 }
 
+/* Removed hover opacities to keep everything solid black */
 .nav-links a,
 .mobile-contact {
   color: inherit;
   text-decoration: none;
-  transition: opacity 0.25s ease;
-}
-
-.nav-links a:hover,
-.mobile-contact:hover {
-  opacity: 0.55;
 }
 
 .mobile-contact {
   display: none;
+  font-weight: 700; /* Forced to Bold */
 }
+
+/* =========================================================
+   HERO LAYOUT (DESKTOP)
+========================================================= */
 
 .hero-layout {
   display: grid;
@@ -144,13 +135,22 @@ position: fixed;
   padding-top: 100px;
 }
 
-.image-column {
+.image-column-container {
   width: 70%;
+  position: relative;
+}
+
+.image-column {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 28px;
   padding-top: 32px;
   padding-bottom: 32px;
+}
+
+.mobile-nav-btn {
+  display: none; /* Hidden on desktop */
 }
 
 .project-card {
@@ -162,6 +162,7 @@ position: fixed;
   height: 41vh;
   min-height: 260px;
   overflow: hidden;
+  border-radius: 14px;
   background: var(--theme-image-bg);
 }
 
@@ -183,12 +184,18 @@ position: fixed;
   justify-content: space-between;
   margin-top: 9px;
   font-size: 13px;
+  font-weight: 700; /* Forced to Bold */
   line-height: 1.2;
 }
 
+/* Completely removed opacity from category */
 .project-category {
-  opacity: 0.4;
+  opacity: 1; 
 }
+
+/* =========================================================
+   HERO TEXT & TYPOGRAPHY
+========================================================= */
 
 .text-column {
   min-width: 0;
@@ -214,7 +221,7 @@ position: fixed;
   margin: 0;
   font-size: clamp(48px, 4.6vw, 72px);
   line-height: 0.95;
-  font-weight: 500;
+  font-weight: 700; /* Forced to Bold */
   letter-spacing: -0.045em;
 }
 
@@ -223,7 +230,7 @@ position: fixed;
   margin: 30px 0 0;
   font-size: clamp(18px, 1.5vw, 23px);
   line-height: 1.3;
-  font-weight: 400;
+  font-weight: 700; /* Forced to Bold */
 }
 
 .hero-cta {
@@ -231,15 +238,14 @@ position: fixed;
   color: inherit;
   text-decoration: none;
   padding-bottom: 7px;
-  border-bottom: 1px solid currentColor;
+  border-bottom: 2px solid currentColor; /* Bold underline */
   font-size: 18px;
-  font-weight: 500;
-  transition: opacity 0.25s ease;
+  font-weight: 700; /* Forced to Bold */
 }
 
-.hero-cta:hover {
-  opacity: 0.55;
-}
+/* =========================================================
+   MEDIA QUERIES (TABLET & MOBILE CAROUSEL)
+========================================================= */
 
 @media (max-width: 1023px) {
   .global-nav {
@@ -268,20 +274,75 @@ position: fixed;
     width: 100%;
   }
 
-  .image-column {
+  .image-column-container {
     order: 2;
     width: 100%;
-    padding-top: 0;
+    position: relative;
+  }
+
+  /* Converted to Horizontal Carousel */
+  .image-column {
+    padding-top: 20px;
     padding-bottom: 40px;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    -ms-overflow-style: none; /* Hide scrollbar IE and Edge */
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+  }
+
+  .image-column::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+  }
+
+  /* Force 2 cards on screen */
+  .project-card {
+    flex: 0 0 calc(50% - 8px);
+    scroll-snap-align: start;
+    position: relative;
+  }
+
+  /* Hide project titles entirely on small screens */
+  .project-meta {
+    display: none !important;
+  }
+
+  /* Glassmorphism navigation arrows */
+  .mobile-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: white;
+    border: none;
+    z-index: 10;
+    cursor: pointer;
+  }
+
+  .left-btn {
+    left: 8px;
+  }
+  
+  .right-btn {
+    right: 8px;
   }
 
   .sticky-content {
     position: relative;
     top: auto;
     height: auto;
-    min-height: 65vh;
+    min-height: 55vh;
     padding-top: 50px;
-    padding-bottom: 60px;
+    padding-bottom: 40px;
   }
 
   .hero-copy h1 {
@@ -292,9 +353,11 @@ position: fixed;
     font-size: 18px;
   }
 
+  /* Squarish proportions for mobile */
   .project-image {
-    height: 45vh;
-    min-height: 240px;
+    height: auto;
+    min-height: auto;
+    aspect-ratio: 1 / 1.1; 
   }
 }
 
@@ -310,12 +373,11 @@ position: fixed;
     margin-top: 24px;
   }
 
-  .project-image {
-    height: 42vh;
-    min-height: 230px;
-  }
-
   .image-column {
-    gap: 26px;
+    gap: 12px; 
+  }
+  
+  .project-card {
+    flex: 0 0 calc(50% - 6px);
   }
 }
