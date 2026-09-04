@@ -1,3 +1,5 @@
+"use client";
+
 const projects = [
   {
     image: "https://i.pinimg.com/736x/43/5c/5c/435c5c284c032c751d7f2d1fccfee50d.jpg",
@@ -33,33 +35,32 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="w-full px-[20px] py-20 lg:px-[32px] lg:py-24 bg-[var(--theme-bg)]">
+    <section className="w-full px-[20px] py-20 lg:px-[32px] lg:py-24 bg-[var(--theme-bg)] transition-colors duration-300">
       
       <div className="flex flex-col lg:flex-row justify-between items-start mb-12 lg:mb-16">
         
         <div className="flex items-start">
-          {/* Scaled down to respect the Hero hierarchy (tops out at 64px instead of 100px) */}
           <h2 className="text-[40px] md:text-[48px] lg:text-[56px] xl:text-[64px] font-bold leading-[0.85] tracking-[-0.04em] text-[var(--theme-text)]">
             PROJECTS
           </h2>
-          {/* Forced bold and solid color */}
-          <sup className="ml-2 mt-1 md:mt-2 text-[12px] md:text-[14px] font-bold text-[var(--theme-text)]">
+          <sup className="ml-2 mt-1 md:mt-2 text-[12px] md:text-[14px] font-semibold text-[var(--theme-text)]">
             (8)
           </sup>
         </div>
 
-        {/* Forced bold and solid color */}
-        <p className="max-w-[300px] text-[16px] md:text-[18px] font-bold leading-[1.3] mt-6 lg:mt-3 tracking-[-0.02em] text-[var(--theme-text)]">
+        <p className="max-w-[300px] text-[16px] md:text-[18px] font-semibold leading-[1.3] mt-6 lg:mt-3 tracking-[-0.02em] text-[var(--theme-text)]">
           Case studies that show how brand, web, and growth come together for B2B teams.
         </p>
 
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-6 lg:gap-y-7">
+      {/* Reduced the vertical gap between items */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 lg:gap-y-5">
         {projects.map((project, index) => (
           <article key={index} className="group cursor-pointer">
             
-            <div className="aspect-[4/3.2] w-full overflow-hidden rounded-[14px] bg-[var(--theme-image-bg)]">
+            {/* Width increased to 98%, and aspect ratio recalculated to shave 2% off the height */}
+            <div className="aspect-[97/94] w-[97%] overflow-hidden rounded-[14px] bg-[var(--theme-image-bg)]">
               <img
                 src={project.image}
                 alt={project.title}
@@ -67,8 +68,7 @@ export default function Projects() {
               />
             </div>
 
-            {/* Changed from font-semibold to font-bold */}
-            <div className="mt-4 flex items-start justify-between text-[15px] md:text-[16px] font-bold tracking-[-0.02em]">
+            <div className="mt-4 flex items-start justify-between text-[15px] md:text-[16px] font-semibold tracking-[-0.02em] w-[98%]">
               <h3 className="text-[var(--theme-text)]">
                 {project.title}
               </h3>
